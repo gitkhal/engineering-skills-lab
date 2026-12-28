@@ -1,2 +1,9 @@
-# engineering-skills-lab
-Runnable engineering practice projects covering C++, SQL, web development, Linux and digital design.
+# Engineering Skills Lab
+
+Small, self-contained engineering practice projects with runnable examples and tests. These AI-assisted reference implementations are intended for studying, reviewing, and extending the underlying techniques, not as claims of independent coursework or professional experience.
+
+| Project | Skills | Run |
+|---|---|---|
+| [Service log analyzer](cpp-log-analyzer/) | C++17, parsing, STL, statistics, CLI testing | `make -C cpp-log-analyzer test` |
+
+Each project uses synthetic data and has its own documentation.

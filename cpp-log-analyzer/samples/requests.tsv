@@ -1,0 +1,7 @@
+service	status	latency_ms
+api	200	40
+worker	200	10
+api	503	240
+api	201	60
+worker	500	60
+api	404	60
