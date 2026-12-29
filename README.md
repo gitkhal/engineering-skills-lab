@@ -5,5 +5,6 @@ Small, self-contained engineering practice projects with runnable examples and t
 | Project | Skills | Run |
 |---|---|---|
 | [Service log analyzer](cpp-log-analyzer/) | C++17, parsing, STL, statistics, CLI testing | `make -C cpp-log-analyzer test` |
+| [Equipment lending database](sqlite-lending/) | SQL, SQLite, normalization, transactions, indexes, reporting | `python3 -m unittest discover -s sqlite-lending/tests -v` |
 
 Each project uses synthetic data and has its own documentation.
