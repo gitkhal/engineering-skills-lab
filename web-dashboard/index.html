@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse | Service health dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="banner">
+  <div class="wrap">
+    <p class="brand">PULSE <span> / ENGINEERING SKILLS LAB</span></p>
+    <h1>Service health dashboard</h1>
+    <p>Explore synthetic operational metrics and compare service reliability.</p>
+  </div>
+</header>
+<main class="wrap">
+  <form id="filters" aria-label="Dashboard filters">
+    <label>Service <select id="service"><option value="all">All services</option></select></label>
+    <label>Reporting range <select id="range"><option value="7">Last 7 days</option><option value="3">Last 3 days</option></select></label>
+    <label>Sort service summary <select id="sort"><option value="errors">Error rate ↓</option><option value="requests">Requests ↓</option><option value="latency">Mean latency ↓</option></select></label>
+    <button type="button" id="reset-filters">Reset filters</button>
+  </form>
+  <p id="context" class="context" role="status" aria-live="polite"></p>
+  <section class="metrics" aria-label="Key metrics">
+    <article><h2>Requests</h2><strong id="requests">—</strong><small>Across selected records</small></article>
+    <article><h2>Error rate</h2><strong id="error-rate">—</strong><small>Failed requests / total</small></article>
+    <article><h2>Mean latency</h2><strong id="latency">—</strong><small>Weighted by requests</small></article>
+    <article><h2>Services</h2><strong id="count">—</strong><small>With observations</small></article>
+  </section>
+  <section class="panels">
+    <article class="panel">
+      <div class="panel-title"><div><p class="eyebrow">TIME SERIES</p><h2>Requests by day</h2></div><span class="chip">Synthetic data</span></div>
+      <p class="muted">Each bar displays its exact value and scales to the largest daily volume.</p>
+      <div id="trend" class="trend" role="list" aria-label="Daily request counts"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-title"><div><p class="eyebrow">COMPARISON</p><h2>Service error rates</h2></div><span class="chip">Percent</span></div>
+      <p class="muted">Rates are calculated from total failed and total observed requests.</p>
+      <div id="ranking" role="list" aria-label="Error rates by service"></div>
+    </article>
+  </section>
+  <section class="panel table-panel">
+    <div class="panel-title"><div><p class="eyebrow">DETAIL</p><h2>Service summary</h2></div><button type="button" id="export">Export CSV</button></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable service summary">
+      <table><caption class="sr-only">Aggregated service metrics for the selected dates</caption><thead><tr><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">Error rate</th><th scope="col">Mean latency</th></tr></thead><tbody id="summary"></tbody></table>
+    </div>
+  </section>
+</main>
+<footer class="wrap">AI-assisted practice/reference project · Demonstration data only · No live monitoring or external requests.</footer>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
