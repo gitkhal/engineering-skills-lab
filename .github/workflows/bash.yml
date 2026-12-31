@@ -1,0 +1,23 @@
+name: Bash artifact inventory
+on:
+  push:
+    paths:
+      - 'bash-artifact-inventory/**'
+      - '.github/workflows/bash.yml'
+  pull_request:
+    paths:
+      - 'bash-artifact-inventory/**'
+      - '.github/workflows/bash.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n bash-artifact-inventory/inventory.sh && bash -n bash-artifact-inventory/demo.sh
+      - name: Run CLI tests
+        run: python3 -m unittest discover -s bash-artifact-inventory/tests -v
+      - name: Run sample workflow
+        run: bash bash-artifact-inventory/demo.sh

@@ -1,0 +1,1 @@
+Synthetic build artifact for a repeatable demo.

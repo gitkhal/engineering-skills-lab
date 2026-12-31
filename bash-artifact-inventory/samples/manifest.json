@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "metadata.txt": "57a66d78d8cd307c82bff5801f9d2fdb9763b209b773442bd5bfe5b3dc7ad10a",
+    "output.txt": "eccb090041a9f7a289a553bd286d25442367c1e0ac068209f858c92848758e94"
+  },
+  "format": 1
+}
